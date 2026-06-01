@@ -1,26 +1,230 @@
 @import "tailwindcss";
 
+/* ═══════════════════════════════════════════════════════════════
+   MERIDIAN — Enterprise Design System
+   Target: MDs, CFOs, GMs, Government Agencies
+   Tone:   Authority · Control · Trust · Scale
+═══════════════════════════════════════════════════════════════ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ── Brand ─────────────────────────────────────────── */
+  --primary:      #1E4D8C;
+  --primary-dk:   #163a6b;
+  --primary-lt:   #2a5fa3;
+  --secondary:    #4F6FAF;
+  --accent:       #0F8B8D;
+
+  /* ── Backgrounds ───────────────────────────────────── */
+  --bg:           #FAFBFC;
+  --card-bg:      #F2F5F8;
+  --surface:      #FFFFFF;
+
+  /* ── Borders ───────────────────────────────────────── */
+  --border:       #D9E2EC;
+  --border-dk:    #B0C4D8;
+
+  /* ── Text ──────────────────────────────────────────── */
+  --heading:      #102A43;
+  --body:         #486581;
+  --muted:        #829AB1;
+  --caption:      #9FB3C8;
+
+  /* ── Status ────────────────────────────────────────── */
+  --success:      #2E8540;
+  --success-bg:   #EAF5EB;
+  --warning:      #EAAA00;
+  --warning-bg:   #FFF8E1;
+  --danger:       #C53030;
+  --danger-bg:    #FEE9E9;
+
+  /* ── Map / Plot status ─────────────────────────────── */
+  --plot-available:        #F2F5F8;
+  --plot-available-border: #D9E2EC;
+  --plot-allocated:        #EBF0FB;
+  --plot-allocated-border: #4F6FAF;
+  --plot-sold:             #EAF5EB;
+  --plot-sold-border:      #2E8540;
+  --road-bg:               #E4EBF2;
+
+  /* ── Shadows ───────────────────────────────────────── */
+  --shadow-sm:  0 1px 3px rgba(16,42,67,0.06), 0 1px 2px rgba(16,42,67,0.04);
+  --shadow-md:  0 4px 12px rgba(16,42,67,0.08), 0 2px 4px rgba(16,42,67,0.04);
+  --shadow-lg:  0 8px 32px rgba(16,42,67,0.10), 0 2px 8px rgba(16,42,67,0.06);
+  --shadow-xl:  0 20px 60px rgba(16,42,67,0.12), 0 4px 16px rgba(16,42,67,0.08);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ═══════════════════════════════════════════════════════════════
+   Base
+═══════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--bg);
+  color: var(--body);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  overflow-x: hidden;
+  font-family: var(--font-geist-sans), "Inter", system-ui, sans-serif;
+  color: var(--body);
+  line-height: 1.6;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Keyframes — Subtle, professional
+═══════════════════════════════════════════════════════════════ */
+
+/* Section entrance — fade up */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Horizontal map scan — slow and subtle */
+@keyframes map-scan {
+  0%   { transform: translateX(0);    opacity: 0; }
+  4%   { opacity: 0.6; }
+  96%  { opacity: 0.6; }
+  100% { transform: translateX(var(--scan-width, 380px)); opacity: 0; }
+}
+
+/* Dot pulse — live indicator */
+@keyframes dot-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.85); }
+}
+
+/* Activity ticker */
+@keyframes tick-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Subtle number count-up effect on load */
+@keyframes count-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Utility Classes
+═══════════════════════════════════════════════════════════════ */
+
+/* GIS dot grid — extremely subtle */
+.dot-grid-light {
+  background-image: radial-gradient(circle, #D9E2EC 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Horizontal rule with gradient fade */
+.rule-fade {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border) 20%, var(--border) 80%, transparent);
+}
+
+/* Metric card */
+.metric-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ─── Hero CTAs (dark background context) ──────────────── */
+
+/* White-fill button on dark */
+.btn-hero-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 24px;
+  border-radius: 7px;
+  font-size: 14.5px;
+  font-weight: 600;
+  background: #ffffff;
+  color: #0B1120;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity 0.15s, transform 0.12s;
+}
+.btn-hero-primary:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+/* Outlined ghost button on dark */
+.btn-hero-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 24px;
+  border-radius: 7px;
+  font-size: 14.5px;
+  font-weight: 500;
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.88);
+  border: 1px solid rgba(255,255,255,0.18);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s, transform 0.12s;
+}
+.btn-hero-secondary:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.28);
+  transform: translateY(-1px);
+}
+
+/* Button — primary */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  background: var(--primary);
+  color: #ffffff;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s, transform 0.1s;
+  text-decoration: none;
+}
+.btn-primary:hover {
+  background: var(--primary-lt);
+  box-shadow: 0 4px 14px rgba(30,77,140,0.28);
+  transform: translateY(-1px);
+}
+
+/* Button — secondary */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid var(--border-dk);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, transform 0.1s;
+  text-decoration: none;
+}
+.btn-secondary:hover {
+  border-color: var(--primary);
+  background: rgba(30,77,140,0.04);
+  transform: translateY(-1px);
 }
