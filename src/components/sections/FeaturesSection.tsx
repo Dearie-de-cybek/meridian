@@ -10,9 +10,9 @@ import {
 /* ─────────────────────────────────────────────────────────────
    Laptop dimensions
 ───────────────────────────────────────────────────────────── */
-const SW = 980;   /* screen — wide enough to show full dashboard */
-const SH = 612;   /* ≈16:10 ratio                               */
-const BW = 1030;  /* base — slightly wider than screen          */
+const SW = 1140;  /* screen — full-width dashboard view         */
+const SH = 712;   /* ≈16:10 ratio                               */
+const BW = 1180;  /* base — slightly wider than screen          */
 const BH = 20;    /* MacBook-thin base                          */
 
 /* ─────────────────────────────────────────────────────────────
@@ -295,6 +295,35 @@ function FinancialPreview() {
 }
 
 /* ═══════════════════════════════════════════════════════════
+   ACTUAL SCREENSHOT PREVIEWS
+═══════════════════════════════════════════════════════════ */
+function ImagePreview({ src, alt }: { src: string; alt: string }) {
+  return (
+    <div
+      className="rounded-xl overflow-hidden"
+      style={{
+        border:     "1px solid #E5E7EB",
+        boxShadow:  "0 4px 20px rgba(0,0,0,0.07)",
+        height:     "320px",   /* ← fixed height — all four cells equal */
+      }}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={src}
+        alt={alt}
+        style={{
+          width:          "100%",
+          height:         "100%",
+          display:        "block",
+          objectFit:      "cover",
+          objectPosition: "top",
+        }}
+      />
+    </div>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════
    FEATURE CELLS (header + description + preview)
 ═══════════════════════════════════════════════════════════ */
 
@@ -310,14 +339,14 @@ function FeatureCell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="px-12 py-16 flex flex-col">
-      {/* Icon + title — Laravel Cloud style */}
-      <div className="flex items-center gap-2.5 mb-3">
-        <Icon size={17} style={{ color: "#6B7280" }} strokeWidth={1.75} />
-        <h3 className="text-[15px] font-semibold" style={{ color: "#111827" }}>{title}</h3>
+    <div className="px-16 py-20 flex flex-col">
+      {/* Icon + title */}
+      <div className="flex items-center gap-3 mb-4">
+        <Icon size={19} style={{ color: "#6B7280" }} strokeWidth={1.75} />
+        <h3 className="text-[18px] font-semibold" style={{ color: "#111827" }}>{title}</h3>
       </div>
       {/* Description */}
-      <p className="text-[14px] leading-relaxed mb-8" style={{ color: "#6B7280", maxWidth: "44ch" }}>
+      <p className="text-[15.5px] leading-relaxed mb-10" style={{ color: "#6B7280", maxWidth: "44ch" }}>
         {desc}
       </p>
       {/* Dashboard preview */}
@@ -449,26 +478,30 @@ export default function FeaturesSection() {
         </div>
       </div>
 
-      {/* ── Glowing line that also lights the section border ── */}
+      {/* ── Vertical blue line drops from laptop hinge downward ── */}
       {/*
-        The static grey border and the animated blue glow share
-        the same 2px strip — the glow "ignites" the dividing line.
+        NOT a horizontal line extending to both edges.
+        A narrow vertical cable from the laptop center
+        down into the feature grid — like data flowing down.
       */}
-      <div className="relative" style={{ height: 2, overflow: "hidden" }}>
-        {/* Permanent grey base — acts as the section border */}
-        <div style={{ position: "absolute", inset: 0, background: "#E5E7EB" }} />
-        {/* Blue glow extends from laptop hinge center outward */}
-        <motion.div
-          initial={{ scaleX: 0, opacity: 0 }}
-          animate={inView ? { scaleX: 1, opacity: 1 } : {}}
-          transition={{ duration: 1.1, delay: 2.4, ease: [0.22, 1, 0.36, 1] }}
-          style={{
-            position: "absolute", inset: 0,
-            background: "linear-gradient(90deg, transparent 0%, #0062F1 14%, #5BA8FF 50%, #0062F1 86%, transparent 100%)",
-            boxShadow: "0 0 12px rgba(0,98,241,0.85), 0 0 36px rgba(0,98,241,0.4)",
-            transformOrigin: "center",
-          }}
-        />
+      <div className="flex justify-center" style={{ background: "#FFFFFF" }}>
+        <div className="relative" style={{ width: 2, height: 88 }}>
+          {/* Static grey track */}
+          <div style={{ position: "absolute", inset: 0, background: "#E5E7EB" }} />
+          {/* Blue glow descends from laptop base */}
+          <motion.div
+            initial={{ scaleY: 0, opacity: 0 }}
+            animate={inView ? { scaleY: 1, opacity: 1 } : {}}
+            transition={{ duration: 1.0, delay: 2.4, ease: [0.22, 1, 0.36, 1] }}
+            style={{
+              position:        "absolute",
+              inset:            0,
+              background:       "linear-gradient(to bottom, #0062F1 0%, rgba(0,98,241,0.18) 100%)",
+              boxShadow:        "0 0 10px rgba(0,98,241,0.80), 0 0 28px rgba(0,98,241,0.38)",
+              transformOrigin:  "50% 0%",  /* grows from top (laptop side) downward */
+            }}
+          />
+        </div>
       </div>
 
       {/* ── 2×2 Feature grid revealed after line ─────────── */}
@@ -478,7 +511,8 @@ export default function FeaturesSection() {
         animate={inView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.6, delay: 2.75 }}
       >
-        {/* No extra border — the glowing strip above IS the border */}
+        {/* Top border of the feature grid */}
+        <div style={{ borderTop: "1px solid #E5E7EB" }} />
 
         {/* Row 1 */}
         <div className="grid grid-cols-1 md:grid-cols-2" style={{ borderBottom: "1px solid #E5E7EB" }}>
@@ -488,7 +522,7 @@ export default function FeaturesSection() {
               title="GIS Command Center"
               desc="Map every estate and plot with GPS precision. Launch the Spatial Browser to view boundaries, allocations, and infrastructure nodes on a live interactive map."
             >
-              <GISPreview />
+              <ImagePreview src="/GIS_command.png" alt="GIS Command Center" />
             </FeatureCell>
           </div>
           <div>
@@ -497,7 +531,7 @@ export default function FeaturesSection() {
               title="Estate Registry"
               desc="Your full portfolio in one searchable list. Every estate has a complete digital profile — spatial status, asset ID, and GPS coordinates tracked in real time."
             >
-              <EstatePreview />
+              <ImagePreview src="/estate-registry.png" alt="Estate Registry" />
             </FeatureCell>
           </div>
         </div>
@@ -510,7 +544,7 @@ export default function FeaturesSection() {
               title="Memos &amp; Digital Approvals"
               desc="Replace WhatsApp chains with a fully traceable memo system. Compose, sign digitally, and route to any department. Every approval is logged with a timestamp."
             >
-              <MemosPreview />
+              <ImagePreview src="/memo.png" alt="Memos & Digital Approvals" />
             </FeatureCell>
           </div>
           <div>
@@ -519,7 +553,7 @@ export default function FeaturesSection() {
               title="Financial Intelligence"
               desc="Track every naira from allocation to settlement. Paystack and Flutterwave integrated. One-click payment verification and a live revenue dashboard — always current."
             >
-              <FinancialPreview />
+              <ImagePreview src="/financcial-intelligence.png" alt="Financial Intelligence" />
             </FeatureCell>
           </div>
         </div>
